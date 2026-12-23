@@ -570,6 +570,117 @@ a {
   line-height: 1.35;
 }
 
+/* ---------- Approach & Industry Examples Band (Не ИИ ради ИИ) ---------- */
+.approach-section {
+  padding: 56px 0;
+  background: #FFFFFF;
+  border-bottom: 1px solid var(--border);
+}
+
+.approach-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 28px;
+  flex-wrap: wrap;
+  margin-bottom: 28px;
+}
+
+.approach-head__title {
+  margin: 0 0 10px;
+  font-size: clamp(24px, 3vw, 34px);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+  color: var(--ink);
+  max-width: 680px;
+}
+
+.approach-head__desc {
+  margin: 0;
+  font-size: 15.5px;
+  color: var(--ink-3);
+  max-width: 680px;
+  line-height: 1.6;
+}
+
+.approach-quote {
+  padding: 14px 18px;
+  border-left: 3px solid var(--teal);
+  background: var(--teal-soft);
+  border-radius: 0 12px 12px 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink);
+  max-width: 360px;
+  line-height: 1.45;
+}
+
+.cases-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.case-card {
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.case-card__tag {
+  display: inline-flex;
+  align-self: flex-start;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: #FFFFFF;
+  border: 1px solid var(--border);
+  color: var(--teal);
+  font-size: 12px;
+  font-weight: 650;
+}
+
+.case-card__title {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--ink);
+  letter-spacing: -0.015em;
+}
+
+.case-card__block {
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: var(--ink-3);
+}
+
+.case-card__block strong {
+  display: block;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--ink-muted);
+  margin-bottom: 3px;
+}
+
+.case-card__result {
+  margin-top: auto;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+  font-size: 13.5px;
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.case-card__result span {
+  color: var(--teal);
+  font-weight: 700;
+}
+
 /* ---------- Details Accordion Section (01–07) ---------- */
 .details-section {
   padding: 72px 0;
@@ -1403,7 +1514,8 @@ a {
     border-bottom: 1px solid var(--border);
   }
 
-  .catalog-grid {
+  .catalog-grid,
+  .cases-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
@@ -1442,7 +1554,8 @@ a {
 
 @media (max-width: 640px) {
   .meta-strip,
-  .catalog-grid {
+  .catalog-grid,
+  .cases-grid {
     grid-template-columns: 1fr;
   }
 
