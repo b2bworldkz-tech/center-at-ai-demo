@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Корпоративное AI-обучение для бизнеса | Center AT (Демо-превью)</title>
+  <meta name="description" content="Демо-прототип направления корпоративного AI-обучения в фирменном стиле Center AT: индивидуальный цикл лекций и практикумов под задачи бизнеса." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+
+  <!-- Сворачиваемая демо-панель для удобного показа партнёру Center AT -->
+  <div class="demo-bar" id="demoBar">
+    <div class="demo-bar__inner">
+      <div class="demo-bar__left">
+        <span class="demo-pill">Демо для Center AT</span>
+        <span>Превью партнёрского направления «AI-обучение» в стиле center-at.kz</span>
+      </div>
+      <div class="demo-bar__tabs" role="tablist" aria-label="Режимы просмотра демо">
+        <button type="button" class="demo-tab is-active" data-nav-view="detail">1. Страница программы</button>
+        <button type="button" class="demo-tab" data-nav-view="catalog">2. Вид в каталоге /trainings</button>
+        <button type="button" class="demo-tab" data-nav-view="builder">3. Подбор AI-программы</button>
+        <button type="button" class="demo-bar__close" id="demoBarClose" title="Скрыть панель и посмотреть чистый сайт">Скрыть ✕</button>
+      </div>
+    </div>
+  </div>
+  <button type="button" class="demo-reopen" id="demoReopen">Показать панель демо</button>
+
+  <!-- Шапка в стиле center-at.kz -->
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a href="#top" class="brand-logo" onclick="setView('detail'); return false;" aria-label="Center AT">
+        <span class="brand-logo__main">Center AT</span>
+        <span class="brand-logo__sub">компания</span>
+      </a>
+
+      <nav class="main-nav" id="mainNav" aria-label="Основная навигация">
+        <button type="button" class="main-nav__link" data-nav-view="catalog">
+          Тренинги и мастер-классы <span class="main-nav__badge">+ ИИ</span>
+        </button>
+        <button type="button" class="main-nav__link is-active" data-nav-view="detail">
+          AI-обучение для бизнеса
+        </button>
+        <button type="button" class="main-nav__link" data-nav-view="builder">
+          Подбор программы
+        </button>
+        <a href="https://center-at.kz/consulting" target="_blank" rel="noopener" class="main-nav__link">
+          Консалтинг ↗
+        </a>
+      </nav>
+
+      <button type="button" class="header-cta" data-open-modal="detail">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+        </svg>
+        Заказать звонок
+      </button>
+
+      <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Открыть меню">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="3" y1="6" x2="21" y2="6" />
+          <line x1="3" y1="12" x2="21" y2="12" />
+          <line x1="3" y1="18" x2="21" y2="18" />
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Хлебные крошки -->
+  <div class="breadcrumbs-bar">
+    <div class="container">
+      <div class="breadcrumbs" id="breadcrumbs"></div>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       VIEW 1: ДЕТАЛЬНАЯ СТРАНИЦА ПРОГРАММЫ (1-в-1 шаблон center-at.kz)
+       ====================================================================== -->
+  <main id="top">
+    <section class="view-section is-active" data-view="detail">
+      <div class="detail-hero">
+        <div class="container">
+          <div class="program-switcher" id="programSwitcher"></div>
+
+          <div class="detail-hero__grid">
+            <div>
+              <div class="category-tag">
+                <span class="category-tag__dot"></span>
+                <span id="detailCategory">ИИ и автоматизация · Процессы</span>
+              </div>
+              <h1 class="detail-hero__title" id="detailTitle"></h1>
+              <p class="detail-hero__lead" id="detailLead"></p>
+              <div class="detail-hero__actions">
+                <button type="button" class="btn btn--primary" data-open-modal="detail">
+                  Получить коммерческое предложение
+                </button>
+                <button type="button" class="btn btn--secondary" id="scrollToProgramBtn">
+                  Посмотреть программу
+                </button>
+              </div>
+            </div>
+
+            <div class="detail-hero__media">
+              <img id="detailImage" src="./assets/ai-team-workshop.jpg" alt="Корпоративное обучение ИИ" />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4 плашки метаданных -->
+      <div class="meta-band">
+        <div class="container">
+          <div class="meta-strip">
+            <div class="meta-cell">
+              <div class="meta-cell__icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                  <line x1="16" y1="2" x2="16" y2="6"></line>
+                  <line x1="8" y1="2" x2="8" y2="6"></line>
+                  <line x1="3" y1="10" x2="21" y2="10"></line>
+                </svg>
+              </div>
+              <div class="meta-cell__label">Ближайшая дата</div>
+              <div class="meta-cell__value" id="metaDate">По запросу</div>
+            </div>
+
+            <div class="meta-cell">
+              <div class="meta-cell__icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <polyline points="12 6 12 12 16 14"></polyline>
+                </svg>
+              </div>
+              <div class="meta-cell__label">Продолжительность</div>
+              <div class="meta-cell__value" id="metaDuration">От 12–16 ч. (цикл занятий)</div>
+            </div>
+
+            <div class="meta-cell">
+              <div class="meta-cell__icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                  <circle cx="12" cy="10" r="3"></circle>
+                </svg>
+              </div>
+              <div class="meta-cell__label">Формат</div>
+              <div class="meta-cell__value" id="metaFormat">Очно или онлайн · под задачи компании</div>
+            </div>
+
+            <div class="meta-cell">
+              <div class="meta-cell__icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="20 6 9 17 4 12"></polyline>
+                </svg>
+              </div>
+              <div class="meta-cell__label">Стоимость</div>
+              <div class="meta-cell__value" id="metaPrice">Рассчитывается после консультации</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 7 раскрывающихся блоков (01–07) -->
+      <div class="details-section">
+        <div class="container details-layout">
+          <aside class="details-sidebar">
+            <div class="eyebrow">Подробности</div>
+            <h2 class="details-sidebar__title">Всё важное о предложении</h2>
+            <p class="details-sidebar__desc">
+              Откройте нужный раздел: задачи, результат, программу, формат или условия работы.
+            </p>
+            <div class="details-note">
+              <strong>Индивидуальный подход под вашу отрасль</strong>
+              Не знаете, какие именно модули подойдут вашей команде? Пройдите быстрый подбор за 1 минуту — соберём предварительную программу под ваши задачи.
+              <div style="margin-top: 14px;">
+                <button type="button" class="btn btn--ghost" data-nav-view="builder" style="width: 100%;">
+                  Подобрать AI-программу →
+                </button>
+              </div>
+            </div>
+          </aside>
+
+          <div class="accordion-list" id="accordionList"></div>
+        </div>
+      </div>
+
+      <!-- Блок Эксперт / Партнёрское направление -->
+      <div class="expert-section">
+        <div class="container">
+          <div class="expert-card">
+            <div class="expert-avatar" aria-hidden="true">AI</div>
+            <div>
+              <div class="expert-card__eyebrow">Партнёрская программа Center AT</div>
+              <h3 class="expert-card__name">Совместная команда экспертов по внедрению ИИ и бизнес-консалтингу</h3>
+              <p class="expert-card__bio">
+                Объединяем 25-летний опыт Center AT в управленческом консалтинге и развитии команд с практической экспертизой в современных AI-инструментах и автоматизации бизнес-процессов. (В финальной версии здесь размещается фото и профиль ведущего эксперта.)
+              </p>
+            </div>
+            <div>
+              <button type="button" class="btn btn--secondary" data-nav-view="catalog">
+                Все AI-программы
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Нижний CTA (1-в-1 center-at.kz) -->
+      <div class="cta-section">
+        <div class="container">
+          <div class="cta-box">
+            <div>
+              <div class="eyebrow">Следующий шаг</div>
+              <h2 class="cta-box__title">Подготовим программу под задачи вашей команды</h2>
+              <p class="cta-box__desc">
+                Уточним контекст, отрасль, ожидаемый результат и ограничения. Затем предложим индивидуальный цикл занятий, сроки и стоимость.
+              </p>
+            </div>
+            <div class="cta-box__actions">
+              <button type="button" class="btn btn--primary" data-open-modal="detail">Получить КП</button>
+              <button type="button" class="btn btn--secondary" data-nav-view="builder">Собрать программу онлайн</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         VIEW 2: КАТАЛОГ ТРЕНИНГОВ (как будет выглядеть в center-at.kz/trainings)
+         ====================================================================== -->
+    <section class="view-section" data-view="catalog">
+      <div class="catalog-hero">
+        <div class="container">
+          <div class="eyebrow">Список тренинговых мероприятий от Center AT и партнёров</div>
+          <h1 class="catalog-hero__title">Тренинги и мастер-классы: направление ИИ</h1>
+          <p class="catalog-hero__desc">
+            Так новые корпоративные AI-программы органично встраиваются в существующий каталог Center AT — в едином дизайне, с фильтрами по направлениям и адаптацией под задачи конкретного бизнеса.
+          </p>
+          <div class="filter-bar" id="catalogFilters"></div>
+        </div>
+      </div>
+
+      <div class="catalog-grid-section">
+        <div class="container">
+          <div class="catalog-grid" id="catalogGrid"></div>
+
+          <div class="catalog-divider">Рядом с текущими программами Center AT</div>
+          <div class="catalog-grid" id="existingCatalogGrid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         VIEW 3: ИНДИВИДУАЛЬНЫЙ ПОДБОР AI-ПРОГРАММЫ (в стиле center-at.kz/individual)
+         ====================================================================== -->
+    <section class="view-section" data-view="builder">
+      <div class="catalog-hero">
+        <div class="container">
+          <div class="eyebrow">Индивидуальная разработка под бизнес</div>
+          <h1 class="catalog-hero__title">Подбор индивидуальной AI-программы</h1>
+          <p class="catalog-hero__desc">
+            Не все инструменты ИИ одинаково полезны для каждой компании. Выберите отрасль, аудиторию и приоритетные задачи — система сразу соберёт предварительный состав цикла обучения.
+          </p>
+        </div>
+      </div>
+
+      <div class="builder-section">
+        <div class="container builder-layout">
+          <div class="builder-card">
+            <div class="builder-step">
+              <div class="builder-step__num">Шаг 1</div>
+              <h2 class="builder-step__title">Выберите отрасль вашей компании</h2>
+              <div class="option-grid">
+                <button type="button" class="opt-btn is-selected" data-builder-single="industry" data-value="B2B-услуги и консалтинг">B2B-услуги и консалтинг</button>
+                <button type="button" class="opt-btn" data-builder-single="industry" data-value="Образование и EdTech">Образование и EdTech</button>
+                <button type="button" class="opt-btn" data-builder-single="industry" data-value="Производство и инжиниринг">Производство и инжиниринг</button>
+                <button type="button" class="opt-btn" data-builder-single="industry" data-value="Ритейл, дистрибуция, HoReCa">Ритейл, дистрибуция, HoReCa</button>
+                <button type="button" class="opt-btn" data-builder-single="industry" data-value="Финансы, право, девелопмент">Финансы, право, девелопмент</button>
+                <button type="button" class="opt-btn" data-builder-single="industry" data-value="Другая отрасль">Другая отрасль</button>
+              </div>
+            </div>
+
+            <div class="builder-step">
+              <div class="builder-step__num">Шаг 2</div>
+              <h2 class="builder-step__title">Кого планируете обучать в первую очередь?</h2>
+              <div class="option-grid">
+                <button type="button" class="opt-btn is-selected" data-builder-single="audience" data-value="Вся команда (базовая AI-грамотность)">Вся команда (базовая AI-грамотность)</button>
+                <button type="button" class="opt-btn" data-builder-single="audience" data-value="Руководители и собственники">Руководители и собственники</button>
+                <button type="button" class="opt-btn" data-builder-single="audience" data-value="Продажи, маркетинг и клиентский сервис">Продажи, маркетинг и клиентский сервис</button>
+                <button type="button" class="opt-btn" data-builder-single="audience" data-value="Операционка, HR и бэк-офис">Операционка, HR и бэк-офис</button>
+              </div>
+            </div>
+
+            <div class="builder-step">
+              <div class="builder-step__num">Шаг 3</div>
+              <h2 class="builder-step__title">Предпочтительный формат проведения</h2>
+              <div class="option-grid">
+                <button type="button" class="opt-btn is-selected" data-builder-single="format" data-value="Очно в офисе (цикл занятий)">Очно в офисе (цикл занятий)</button>
+                <button type="button" class="opt-btn" data-builder-single="format" data-value="Онлайн-практикумы">Онлайн-практикумы</button>
+                <button type="button" class="opt-btn" data-builder-single="format" data-value="Гибридный формат (очно + онлайн)">Гибридный формат (очно + онлайн)</button>
+              </div>
+            </div>
+
+            <div class="builder-step">
+              <div class="builder-step__num">Шаг 4</div>
+              <h2 class="builder-step__title">Какие задачи нужно решить (можно выбрать несколько)</h2>
+              <div class="option-grid">
+                <button type="button" class="opt-btn is-selected" data-builder-multi="goals" data-value="Снять рутину с текстов, писем и отчётов">Снять рутину с текстов, писем и отчётов</button>
+                <button type="button" class="opt-btn is-selected" data-builder-multi="goals" data-value="Собрать ИИ-ассистентов под процессы компании">Собрать ИИ-ассистентов под процессы компании</button>
+                <button type="button" class="opt-btn" data-builder-multi="goals" data-value="Автоматизировать заявки, таблицы и рутинные цепочки">Автоматизировать заявки, таблицы и рутинные цепочки</button>
+                <button type="button" class="opt-btn" data-builder-multi="goals" data-value="Аналитика данных, отчётов и конкурентов">Аналитика данных, отчётов и конкурентов</button>
+                <button type="button" class="opt-btn" data-builder-multi="goals" data-value="Поднять базовую AI-грамотность и правила безопасности">Поднять базовую AI-грамотность и правила безопасности</button>
+              </div>
+            </div>
+          </div>
+
+          <aside class="summary-card">
+            <div class="eyebrow">Предварительная конфигурация</div>
+            <h3 class="summary-card__title" id="sumTrack"></h3>
+            <p class="summary-card__sub">Автоматически обновляется по вашим параметрам</p>
+
+            <div class="summary-row">
+              <div class="summary-row__label">Отрасль</div>
+              <div class="summary-row__value" id="sumIndustry"></div>
+            </div>
+            <div class="summary-row">
+              <div class="summary-row__label">Аудитория</div>
+              <div class="summary-row__value" id="sumAudience"></div>
+            </div>
+            <div class="summary-row">
+              <div class="summary-row__label">Формат и ориентир по объёму</div>
+              <div class="summary-row__value">
+                <span id="sumFormat"></span><br />
+                <span id="sumDuration" style="color: var(--teal); font-weight: 600;"></span>
+              </div>
+            </div>
+            <div class="summary-row">
+              <div class="summary-row__label">Рекомендуемый состав модулей</div>
+              <ul class="summary-modules" id="sumModules"></ul>
+            </div>
+
+            <div style="margin-top: 22px; display: grid; gap: 10px;">
+              <button type="button" class="btn btn--primary" data-open-modal="builder" style="width: 100%;">
+                Получить КП под эту программу
+              </button>
+              <button type="button" class="btn btn--secondary" data-nav-view="detail" style="width: 100%;">
+                Открыть подробное описание флагмана
+              </button>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Футер в стиле center-at.kz -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="brand-logo" style="margin-bottom: 14px;">
+            <span class="brand-logo__main">Center AT</span>
+            <span class="brand-logo__sub">компания</span>
+          </div>
+          <p style="margin: 0; max-width: 340px;">
+            Агентство управленческого консалтинга и корпоративного обучения в Казахстане. Демо-превью нового партнёрского направления по корпоративному AI-обучению.
+          </p>
+        </div>
+
+        <div>
+          <div class="footer-title">Разделы демо-превью</div>
+          <ul class="footer-list">
+            <li><button type="button" data-nav-view="detail">Детальная страница AI-программы</button></li>
+            <li><button type="button" data-nav-view="catalog">Каталог тренингов (+ блок ИИ)</button></li>
+            <li><button type="button" data-nav-view="builder">Подбор индивидуальной AI-программы</button></li>
+          </ul>
+        </div>
+
+        <div>
+          <div class="footer-title">Контакты Center AT (референс)</div>
+          <ul class="footer-list">
+            <li><a href="tel:+77015215739">+7 (701) 521-57-39</a></li>
+            <li><a href="mailto:centerat2020@gmail.com">centerat2020@gmail.com</a></li>
+            <li><a href="https://center-at.kz" target="_blank" rel="noopener">center-at.kz ↗</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>Демо-макет подготовлен для согласования интеграции с Center AT · Все тексты и структура готовы к переносу на основной сайт.</span>
+        <span>2026</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Модальное окно заявки КП -->
+  <div class="modal-backdrop" id="quoteModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-box">
+      <button type="button" class="modal-close" id="modalCloseBtn" aria-label="Закрыть">×</button>
+      <h3 id="modalTitle">Получить коммерческое предложение</h3>
+      <p>Уточним задачи вашей команды, формат и даты — подготовим индивидуальную программу и расчёт.</p>
+
+      <form id="quoteForm">
+        <div class="form-field">
+          <label for="quoteContext">Выбранная программа / запрос</label>
+          <input type="text" id="quoteContext" readonly style="background: #F9FAFB; color: #475467;" />
+        </div>
+        <div class="form-field">
+          <label for="quoteName">Ваше имя и компания</label>
+          <input type="text" id="quoteName" placeholder="Например: Айгерим, ТОО «...»" required />
+        </div>
+        <div class="form-field">
+          <label for="quotePhone">Телефон или WhatsApp</label>
+          <input type="tel" id="quotePhone" placeholder="+7 (7__) ___-__-__" required />
+        </div>
+        <div class="form-field">
+          <label for="quoteNote">Коротко о задаче (необязательно)</label>
+          <textarea id="quoteNote" rows="3" placeholder="Отрасль, сколько сотрудников, очно или онлайн..."></textarea>
+        </div>
+        <button type="submit" class="btn btn--primary" style="width: 100%;">Отправить запрос (демо-режим)</button>
+      </form>
+
+      <div class="form-success" id="quoteSuccess">
+        <strong>Заявка сформирована (демо-режим)</strong><br />
+        При размещении на основном сайте <strong>center-at.kz</strong> эта кнопка подключается напрямую к вашей существующей форме заявок, CRM или WhatsApp Center AT.
+      </div>
+    </div>
+  </div>
+
+  <script src="./app.js"></script>
+</body>
+</html>
